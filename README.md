@@ -1,55 +1,56 @@
 # intent-first-instructions
 
-An open-source AI agent skill for designing, writing, and auditing **intent-first** instructions: `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, coding standards, workflow playbooks, and subagent briefs.
+An open-source skill for writing, revising, and auditing prompts, metaprompts, agent briefs, skills, and repository instructions such as `AGENTS.md` and `CLAUDE.md`.
 
-Built on the structural instruction-writing philosophy of Matt Pocock's [`writing-for-agents`](https://github.com/mattpocock/skills) and extended with an explicit **Intent over Choreography** mental model: set the engineering bar, communicate clear intent, enforce real guardrails, and stop micromanaging how strong models think.
+**Give the model the context it needs to understand what the human values, what success looks like, and what must remain true. Leave other decisions to the model.**
 
-## Core mental model
+## How it works
 
-Most bloated agent instructions fail in two ways: they drown attention in textbook no-ops and stale config caches, or they lock frontier models into rigid cognitive checklists ("compare 2-3 options", "write 3-8 lines", "follow steps A -> B -> C") that shrink exploration instead of raising quality.
+People often express a goal, a suggested method, and an example in the same sentence. The skill helps an agent preserve the difference.
 
-This skill unifies seven levers into one compact reference:
+> “I want to know whether shoppers can choose a product sooner. Maybe compare average response times before and after the update.”
 
-1. **Intent over choreography**: keep strict **guardrails** for real boundaries (security, data loss, wire contracts, hardware limits, tool quirks) and rewrite cognitive **choreography** into intent + quality bar.
-2. **Context pointers & the two loads**: trade **context load** (always-loaded tokens) against **cognitive load** (human memory) deliberately; sharpen pointer wording before inlining content.
-3. **Information hierarchy & progressive disclosure**: keep universal rules in-file, push branch-specific reference behind context pointers, co-locate concepts, and kill sprawl.
-4. **Completion criteria (clarity + demand)**: checkable, high-demand outcomes pull deeper legwork than rigid recipes.
-5. **Leading words & positive framing**: recruit strong pretrained concepts in one token and state the target behavior instead of steering by bare negation.
-6. **Genre separation & mechanical-first ratchets**: separate code craft, repo placement maps, operational workflows, and scope filters; move every deterministic check to linters and CI.
-7. **Ruthless pruning**: single source of truth, environment as truth (never cache `package.json` / `Cargo.toml` / `justfile`), zero sediment, and model-relative no-op deletion.
+A prompt for the analyst could be this short.
+
+> Use the before-and-after data to assess whether shoppers can choose a product sooner. Explain what the available events establish about that wait and what remains unknown.
+
+The analyst can choose the right measure. In a streaming interface, the first usable product may appear while the rest of the response is still arriving.
+
+The same principle applies to constraints. A reviewer's required output format may feed another tool. A tutor who asks one question at a time gives the learner space to answer. Keep those requirements when someone relies on them.
+
+For a metaprompt, the skill helps distinguish what the author should produce, what changes with each input, and what the next model needs to know when it receives the generated prompt.
 
 ## Quick start
 
-Install globally via [skills CLI](https://github.com/vercel-labs/skills):
+Install globally with the [skills CLI](https://github.com/vercel-labs/skills).
 
 ```bash
 npx skills add Dankosik/intent-first-instructions -g
 ```
 
-Or clone and symlink into your local agent skill directories:
+Or clone directly into your local skills directory.
 
 ```bash
 git clone https://github.com/Dankosik/intent-first-instructions ~/.agents/skills/intent-first-instructions
 ```
 
-Once installed, `intent-first-instructions` is **model-invoked**: it activates automatically when you create, refactor, or audit `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, engineering standards, or agent workflow docs. You can also call it explicitly:
+Try an explicit request in your agent.
 
 ```text
-Use intent-first-instructions to audit our AGENTS.md and CODING-STANDARDS.md:
-find where we micromanage the model's path instead of stating intent, and separate
-code craft from operational workflow.
+Use intent-first-instructions to turn my notes into a reusable prompt for a
+meeting assistant. I want to know who committed to what. A table might help.
+Sometimes people suggest someone else take a task and nobody agrees to it.
 ```
 
 ## What's inside
 
-- [`SKILL.md`](SKILL.md): core model-invoked reference (the 7 levers and completion criteria).
-- [`references/skill-mechanics.md`](references/skill-mechanics.md): disclosed reference for skill packaging, model- vs user-invocation, splitting, router skills, and fresh-context subagents.
-- [`references/refactoring-and-audits.md`](references/refactoring-and-audits.md): disclosed reference with the Guardrail-vs-Choreography litmus test, before/after rewrites, and the 4-layer repo standards architecture.
+- [SKILL.md](SKILL.md) covers intent, constraints, success criteria, and the context the next model will have.
+- [Refactoring and audits](references/refactoring-and-audits.md) shows how the same instruction can call for different edits depending on who relies on it.
+- [Skill mechanics](references/skill-mechanics.md) covers packaging, invocation, routing, and splitting skills.
 
 ## Credits and inspiration
 
-- Structural levers (`context pointers`, `the two loads`, `information hierarchy`, `progressive disclosure`, `completion criteria`, `leading words`, `model-relative no-ops`, and `skill mechanics`) are heavily inspired by Matt Pocock's [`mattpocock/skills`](https://github.com/mattpocock/skills) (`writing-for-agents`).
-- The 4-layer documentation split draws on Google (`Style Guides` vs `eng-practices`), TigerBeetle (`TIGER_STYLE.md`), Microsoft (`Pragmatic Rust Guidelines`), and matklad (`ARCHITECTURE.md`).
+Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) informed the guidance on context pointers, progressive disclosure, completion criteria, and pruning. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
 
 ## License
 
