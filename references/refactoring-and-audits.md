@@ -27,7 +27,7 @@ Prefer mechanical enforcement for deterministic rules: prose is advisory and fad
 - **Deterministic checks** (formatting, lint, type checks, invariant tests) belong in hooks, linters, or CI, with the check and test files protected from casual edits.
 - **Judgment calls** (architecture trade-offs, scope boundaries, review priorities) stay in prose beside their rationale so the model knows where the rule does not apply.
 
-Match enforcement scope to rule scope: keep a rule that applies to one skill or subagent out of a repo-wide deny list. Because local harness settings may not carry into cloud runs or other agents, keep one plain-language line in the root instruction file while keeping the hard stop in CI or branch protection. Keep the current responsibility visible until equivalent enforcement exists and covers the relevant path. Moving a check into CI is a separate change when the request only covers prose.
+Match enforcement scope to rule scope: keep a rule that applies to one skill or subagent out of a repo-wide deny list. Because local harness settings may not carry into cloud runs or other agents, keep one plain-language line in the root instruction file while keeping the hard stop in CI or branch protection. Pair every hard prohibition with an explicit escape hatch (stop and report if the rule blocks the task rather than routing around it). Keep the current responsibility visible until equivalent enforcement exists and covers the relevant path. Moving a check into CI is a separate change when the request only covers prose.
 
 ### Model-drift pruning and incident rules
 
@@ -40,10 +40,10 @@ When turning past bugs into rules, promote recurring failures (seen more than on
 When instructions govern unattended or multi-round loops, close the failure modes a human in the loop would catch casually:
 
 - **Verification:** for concrete behavioral requirements, prefer end-to-end, property, or differential checks over easily satisfied unit mocks, pair automated checks with a real-run check (including a case that must fail) when runtime behavior matters, and cap automated retry loops so an unpassable check stops and reports instead of looping indefinitely.
-- **Review instructions:** define what counts as a real failure in this repo, require file-and-line evidence, skip generated and CI-checked files, and cap nits and review rounds so an autonomous fix loop cannot spin indefinitely. Load review rules from the protected default branch when the review gates merges.
+- **Review instructions:** define what counts as a real failure in this repo, state each custom review rule as an invariant plus an explicit **safe path** (described by outcome, not volatile function names), require file-and-line evidence, skip generated and CI-checked files, and cap nits and review rounds so an autonomous fix loop cannot spin indefinitely. Verify new review rules on three cases (a real violation, a safe counterexample, and an unrelated diff), and load review rules from the protected default branch when the review gates merges.
 
 ## Reporting and evidence
 
 For an audit, link the exact passage to a concrete failure and the smallest correction. Separate observed failures from plausible risks. No change is a valid verdict.
 
-When a behavioral claim matters, try the same input with and without the instruction. Give the resulting prompt to an executor without the author's explanation. Judge what the executor does against the original need. Repeat before claiming reliability.
+When a behavioral claim matters, replay the same input on the same repository snapshot and model changing one rule at a time (without the author's explanation). Judge observable outcome, tool calls, and cost against the original need, remove rules that make no measurable difference, and repeat before claiming reliability.

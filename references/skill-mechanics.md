@@ -13,8 +13,8 @@ If two user-invoked skills share reference material, neither can invoke the othe
 
 ## Frontmatter and context pointer craft
 
-- `name`: lowercase kebab-case matching the folder name (`^[a-z0-9]+(?:-[a-z0-9]+)*$`).
-- `description` (model-invoked): front-load the leading concept, state what the skill covers, and list one concrete trigger per distinct branch. Drop synonyms and boilerplate that the body already carries.
+- `name`: lowercase kebab-case matching the folder name (`^[a-z0-9]+(?:-[a-z0-9]+)*$`). Make the name self-descriptive: some harnesses omit descriptions from the default skill list and show only names and paths, so the name itself carries the leading concept (and root repository instructions may need a short routing table for autonomous discovery).
+- `description` (model-invoked): front-load the leading concept, state what the skill covers, and list one concrete trigger per distinct branch. Keep it short (under ~300 characters) so harnesses that truncate long skill lists do not cut off the trigger. Drop synonyms and boilerplate that the body already carries.
 - Keep `SKILL.md` focused on what every branch needs; push branch-specific reference into sibling `references/*.md` files reached via sharp pointers at the top of `SKILL.md`.
 
 ## Splitting by invocation and sequence
@@ -31,3 +31,7 @@ When user-invoked skills grow beyond what a human comfortably remembers, add one
 ## Fresh-context subagents
 
 When a skill dispatches a review, verification, or isolated research subagent, state explicitly to start it with a **fresh context window**. Harnesses that fork the parent conversation by default leak the author's reasoning into the reviewer, defeating independence.
+
+## Trigger and behavior evals
+
+Before relying on a model-invoked skill, test it across a small set of prompts covering explicit invocation, implicit task descriptions, and at least one **negative trigger** (`should_trigger=false`) where the skill must stay closed. Run each case in an isolated workspace and score observable behavior (commands run, files changed, or skill actions taken) rather than prose quality; if a negative case triggers, narrow the name or description and rerun.
