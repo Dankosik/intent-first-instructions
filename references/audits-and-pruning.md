@@ -1,10 +1,10 @@
 # Audits and pruning
 
-Preserve the decisions that matter to the person relying on the instruction. An edit that changes the task, the user's control, or the evidence they receive is a policy change: surface it as a proposal unless already requested.
+Preserve the decisions that matter to the person relying on the instruction. An edit that changes the task, user control, or evidence received is a **policy change**: surface it as a proposal unless already requested.
 
 ## Check both directions
 
-Could the rewrite admit a result the person would reject? Could it rule out an approach they would accept? Compare a realistic case on each side of the distinction when it is easy to lose.
+Could the rewrite admit a result the person would reject? Could it rule out an approach they would accept? Compare a realistic case on each side when the distinction is easy to lose.
 
 | Existing instruction | What depends on it | Rewrite |
 | --- | --- | --- |
@@ -15,30 +15,31 @@ Could the rewrite admit a result the person would reject? Could it rule out an a
 
 When the reason behind an explicit requirement is unknown, preserve it rather than guessing away a hidden dependency.
 
-## Diagnose by failure mode
+## Diagnose by runtime symptom
 
-Name the failure mode first, then apply the smallest fix:
+Start from what went wrong in a real run (or a concrete risk in the text), name the failure mode, and apply the smallest fix:
 
-| Failure mode | Signal | Fix |
+| Observed symptom | Failure mode | Smallest fix |
 | --- | --- | --- |
-| **No-op** | The target model already obeys this by default (outside protected safety/permission boundaries). | Delete the whole sentence, or upgrade a weak leading word. |
-| **Duplication** | One meaning appears in multiple places, inflating its weight and creating drift. | Keep one owner; link or reuse the leading word elsewhere. |
-| **Scattering** | One concept's definition, rules, and caveats are spread across headings. | Co-locate them under one heading. |
-| **Sediment** | Stale rules pile up because adding feels safe and deleting feels risky. | Delete obsolete rules or ADRs in place instead of adding `DEPRECATED` labels; git keeps history. |
-| **Sprawl** | Every line is live and unique, yet length thins attention. | Disclose branch reference behind context pointers or split by branch/sequence. |
-| **Stale cache** | Restates cheap local lookups (`package.json`, layout, `--help`). | Delete and rely on the environment, or leave a one-line pointer. |
-| **Weak pointer** | Must-have linked material is skipped across runs. | Sharpen trigger wording first; inline only if that fails. |
-| **Negation** | Prohibitions keep activating the forbidden behavior ("elephant effect"). | Rewrite as the positive target; reserve bans for hard limits paired with the target. |
-| **Ungrounded obligation** | Author-invented deliverable, metric, or restriction with no basis in user intent. | Remove, or surface as an explicit policy proposal. |
+| Model obeys the rule even when it is deleted | **No-op** | Delete the whole sentence (outside protected boundaries), or upgrade a weak leading word. |
+| Agent rushes an early step to reach visible later steps | **Premature completion** | Sharpen the completion bound first; if irreducibly fuzzy, split by sequence across a real context boundary. |
+| Agent skips required linked material across runs | **Weak pointer** | Sharpen trigger wording first; inline only if sharpening fails. |
+| Agent keeps performing the banned behavior | **Negation** | Rewrite as a positive target; pair hard limits or anti-pattern tells with the replacement. |
+| Agent guesses instead of reading state, hunts endlessly for files, or repeats mechanical bugs | **Environment gap** | Fix information access, add a navigation pointer, wire an existing check, or add a mechanical guardrail before adding prose (see [Repo guidance](repo-guidance.md)). |
+| One rule drifts across sections or outweighs unrelated work | **Duplication** | Keep one home; link or repeat only the leading word elsewhere. |
+| Agent misses a caveat or exception located far from the rule | **Scattering** | Co-locate definition, rules, and caveats under one heading. |
+| Agent misses live rules buried in a long, unique doc | **Sprawl** | Move branch material behind context pointers or split by branch or sequence. |
+| Agent follows outdated paths, commands, or retired conventions | **Stale cache / Sediment** | Delete cheap environment lookups and obsolete rules in place; leave a pointer only when needed. |
+| Output fails on an author-invented metric, format, or extra deliverable | **Ungrounded obligation** | Delete it, or surface it as an explicit policy proposal. |
 
-## Pruning discipline
+## Pruning and scope discipline
 
-- **Behavior-first pruning (instead of "streamlining"):** asking a model to "shorten" or "streamline" optimizes for visible length and silently cuts load-bearing constraints; run the behavioral **no-op** test sentence by sentence instead.
-- **Model-upgrade no-op pass:** when upgrading models, run a no-op pass instead of rewriting from scratch or over-fitting to one model. Delete folder tours, step-by-step nudges, and workarounds for past model mistakes once the current model handles them reliably; keep non-obvious invariants and judgment anchors that cannot be read from code or checked mechanically.
-- **Observed failure over hypotheticals:** add or keep a steering rule only for an observed failure or an irreversible external risk, rather than speculative "it would be better if" hedges.
+- **Behavior-first pruning (never "streamline"):** asking a model to "shorten" or "streamline" optimizes for visible length and silently cuts load-bearing constraints. Apply the behavioral `no-op` test sentence by sentence instead.
+- **Model-upgrade pass:** when upgrading models, run a `no-op` pass instead of rewriting from scratch or over-fitting to one model. Delete folder tours, step-by-step nudges, and workarounds for past model mistakes once the current model handles them reliably; keep non-obvious invariants and judgment anchors that cannot be read from code or checked mechanically.
+- **Two-part bar for adding rules:** add or keep a steering rule only when **both** hold: (1) it addresses an **observed failure** (or an irreversible external risk), not a hypothetical "it would be better if", and (2) it belongs in **this instruction** rather than a single user's or repo's `AGENTS.md` or a harness setting.
 
 ## Reporting and replay
 
-In audit reports, separate observed failures from plausible risks alongside each passage's failure mode and smallest fix.
+In audit reports, separate **observed failures** from **plausible risks** alongside each passage's failure mode and smallest fix.
 
-When a behavioral claim matters, settle it by running the instruction rather than debating it: replay the same input on the same repository snapshot and model, changing one rule at a time (without the author's explanation). Judge observable outcome, tool calls, and cost against the original need, remove rules that make no measurable difference, and repeat before claiming reliability.
+Because `no-op` is model-relative, settle behavioral disagreements by running the instruction rather than debating it: replay the same input on the same repository snapshot and model, changing one rule at a time (without the author's explanation). Judge observable outcome, tool calls, and cost against the original need, remove rules that make no measurable difference, and repeat before claiming reliability.

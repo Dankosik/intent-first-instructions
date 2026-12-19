@@ -4,26 +4,30 @@ Skill-specific packaging rules extending [`SKILL.md`](../SKILL.md): invocation m
 
 ## Invocation mode
 
-Every skill trades **context load** against **cognitive load**, and splits cleanly by role:
+Split skills cleanly by role along the two loads in [`SKILL.md`](../SKILL.md#the-two-loads):
 
-- **Model-invoked** (default — **reusable disciplines and shared references**): omits `disable-model-invocation`. Its `description` sits in context every turn as a top-level **context pointer** so the agent can fire it autonomously and other skills can invoke it (humans can still invoke it by name). Use model-invocation only when autonomous discovery or skill-to-skill reach earns its permanent context load.
-- **User-invoked** (**workflow orchestrators**): sets `disable-model-invocation: true` (and `policy.allow_implicit_invocation: false` when shipping `agents/openai.yaml`). Strips the description from the agent's context: zero context load, paid in human cognitive load. Make `description` a one-line human summary without trigger lists, and optionally add `argument-hint` to document expected inputs.
+- **Model-invoked** (default — **reusable disciplines and shared references**): omits `disable-model-invocation` (and the Codex `policy` block). Its `description` acts as a top-level **context pointer** so the agent can fire it autonomously and other skills can call it (humans can still invoke it by name). Use only when autonomous discovery or skill-to-skill reach earns permanent `context load`.
+- **User-invoked** (**workflow orchestrators**): sets `disable-model-invocation: true` (and `policy.allow_implicit_invocation: false` when shipping `agents/openai.yaml`). Zero `context load`, paid in human `cognitive load`. Make `description` a one-line human summary without trigger lists, and optionally add `argument-hint`.
 
-If two user-invoked skills share reference material, neither can invoke the other. Move the shared reference to a plain file outside the skill system and link it from both.
+Shared reference follows the same rule:
 
-## Frontmatter and discovery
+- When several skills (or the agent autonomously) need shared reference, a **model-invoked all-reference skill** is a clean single home reached via the skill tool.
+- When two **user-invoked** skills share reference, neither can invoke the other: move the shared reference to a plain file outside the skill system and link it from both.
+
+## Frontmatter, layout, and human docs
 
 - `name`: lowercase kebab-case matching the folder name (`^[a-z0-9]+(?:-[a-z0-9]+)*$`). Make the name self-descriptive: some harnesses omit descriptions from the default skill list and show only names and paths, so the name itself carries the leading concept (and root repository instructions may need a short routing table for autonomous discovery).
 - `description` (model-invoked): apply the **context pointer** rules in [`SKILL.md`](../SKILL.md#information-hierarchy-and-context-pointers) and keep it under ~300 characters so harnesses that truncate long skill lists preserve the triggers.
 - **Strict YAML validity:** validate every `SKILL.md` frontmatter with a strict YAML parser (`uniqueKeys: true`), quoting values that contain `: ` or start with YAML indicator characters so installers never silently skip the skill.
 - Store disclosed branch reference in sibling `references/*.md` files behind sharp context pointers at the top of `SKILL.md`.
+- Keep `SKILL.md` strictly agent-facing; put human onboarding, rationale, common questions, and external `"it's working if"` tells in `README.md` or a separate docs page without copying `SKILL.md`'s steps.
 
 ## Inter-skill dependencies and portability
 
-- **Operative invocation:** when a step requires another model-invoked skill, explicitly instruct the agent to invoke the skill tool with that skill's name (leaving out harness-specific `/` trigger syntax). State two separate calls when a step needs two skills.
+- **Operative vs router prose:** in an operative step that requires another model-invoked skill, explicitly instruct the agent to invoke the skill tool with that skill's bare name (leaving out harness-specific `/` trigger syntax), and state two separate calls when a step needs two skills. In human-facing routers or docs that only recommend skills without invoking them, plain `/skill` labels are fine.
 - **User-invoked preconditions:** no skill can fire a user-invoked skill. When a user-invoked skill is a precondition, instruct the agent to tell the user to run it.
 - **Hard vs soft dependencies:** include an explicit setup or precondition pointer only for **hard dependencies** where missing config makes output wrong. Use a light passive reference for **soft dependencies** that degrade gracefully.
-- **Harness neutrality and team policy:** keep shared skills free of harness-specific UI tools (for example, a particular host's question picker) and team-specific workflow policies (such as when docs commit relative to code); those belong in each user's or repo's `AGENTS.md`/`CLAUDE.md`. Keep canonical skill names stable across harness built-in collisions — resolve clashes through namespaced invocation or harness settings rather than renaming or aliasing.
+- **Harness neutrality and team policy:** keep shared skills free of harness-specific UI tools (for example, a host's question picker) and team-specific workflow policies (such as when docs commit relative to code); those belong in each user's or repo's `AGENTS.md`/`CLAUDE.md`. Keep canonical skill names stable across harness built-in collisions — resolve clashes through namespaced invocation or harness settings rather than renaming or aliasing.
 
 ## Splitting by invocation and router skills
 

@@ -2,7 +2,7 @@
 
 An open-source skill for writing, revising, and auditing prompts, metaprompts, agent briefs, skills, and repository instructions such as `AGENTS.md` and `CLAUDE.md`.
 
-**Give the model the context it needs to understand what the human values, what success looks like, and what must remain true. Leave other decisions to the model.**
+**Give the model the human context that changes its decisions, keep what someone relies on, and delete everything the model already knows.**
 
 ## How it works
 
@@ -16,9 +16,11 @@ A prompt for the analyst could be this short.
 
 The analyst can choose the right measure. In a streaming interface, the first usable product may appear while the rest of the response is still arriving.
 
-The same principle applies to constraints. A reviewer's required output format may feed another tool. A tutor who asks one question at a time gives the learner space to answer. Keep those requirements when someone relies on them.
+The same principle applies to constraints. A reviewer's required output format may feed another tool. A tutor who asks one question at a time gives the learner space to answer. Keep those requirements when someone relies on them, and keep a predictable process whenever it breaks a bad model default.
 
-For a metaprompt, the skill helps distinguish what the author should produce, what changes with each input, and what the next model needs to know when it receives the generated prompt.
+## When to reach for it
+
+This skill is **model-invoked**: invoke it by name, or let the agent reach for it automatically when writing, revising, or auditing prompts, skills, `AGENTS.md`/`CLAUDE.md`, or agent briefs. Reach for it explicitly when turning rough notes into a reusable prompt, auditing why an instruction misbehaves, or pruning an existing doc after a model upgrade.
 
 ## Quick start
 
@@ -42,16 +44,24 @@ meeting assistant. I want to know who committed to what. A table might help.
 Sometimes people suggest someone else take a task and nobody agrees to it.
 ```
 
+## It's working if
+
+- The instruction gets shorter as it gets sharper, without losing any real boundary.
+- Another valid method still conforms whenever nobody relies on a specific method.
+- Nothing is stated twice, in any form.
+- Branch-only rules live behind context pointers instead of crowding the top file.
+
 ## What's inside
 
-- [SKILL.md](SKILL.md) covers intent, constraints, HITL patterns, completion criteria (`clarity`, `demand`, sequence boundaries), information hierarchy, context pointers, leading words, positive targets, and the pruning review pass.
-- [Audits and pruning](references/audits-and-pruning.md) covers intent-preserving rewrites, failure-mode diagnosis (including scattering and negation), behavior-first and model-drift pruning, and single-variable replay.
-- [Repo guidance and loops](references/repo-and-loops.md) covers context-pressure placement, domain vocabulary and ADRs, hard-rule triage by irreversibility, autonomous verification/review loops, primary vs secondary context boundaries, and live vs durable briefs.
-- [Skill mechanics](references/skill-mechanics.md) covers orchestrator vs discipline roles, frontmatter discovery and strict YAML checks, inter-skill dependencies, hard vs soft setup pointers, routing, and trigger evals.
+- [SKILL.md](SKILL.md) covers intent and boundaries, the two loads, information hierarchy and context pointers, completion criteria (`clarity`, `demand`, sequence boundaries), leading words, active vocabulary, positive targets, and the pruning pass.
+- [Audits and pruning](references/audits-and-pruning.md) covers policy-change boundaries, bidirectional checks, symptom-first failure diagnosis, behavior-first pruning, scope discipline, and single-variable replay.
+- [Repo guidance](references/repo-guidance.md) covers context-pressure placement, environment-first fixes, human vs agent docs, domain glossaries and ADRs, and hard-rule triage by irreversibility.
+- [Workflows and briefs](references/workflows-and-briefs.md) covers HITL/AFK/synthesis modes, metaprompts, phase boundaries and context transitions, live vs durable briefs and handoffs, and autonomous verification and review loops.
+- [Skill mechanics](references/skill-mechanics.md) covers invocation modes, frontmatter discovery and strict YAML validation, inter-skill dependencies, router skills, and trigger evals.
 
 ## Credits and inspiration
 
-Matt Pocock's [skills](https://github.com/mattpocock/skills) (especially [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)) informed the guidance on context pointers, progressive disclosure, completion criteria (`clarity` and `demand`), leading words, no-op pruning, context-pressure placement, and skill invocation conventions. Anthropic's [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) informed the guidance on irreversibility-based hard-rule triage, model-drift pruning, and autonomous verification and review loops. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
+Matt Pocock's [skills](https://github.com/mattpocock/skills) (especially [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)) informed the guidance on the two loads, context pointers, progressive disclosure, completion criteria (`clarity` and `demand`), leading words, active vocabulary, no-op pruning, environment-first fixes, phase boundaries, context-pressure placement, and skill invocation conventions. Anthropic's [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) informed the guidance on irreversibility-based hard-rule triage, model-drift pruning, and autonomous verification and review loops. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
 
 ## License
 
