@@ -45,12 +45,12 @@ Sometimes people suggest someone else take a task and nobody agrees to it.
 ## What's inside
 
 - [SKILL.md](SKILL.md) covers intent, constraints, success criteria, and the context the next model will have.
-- [Refactoring and audits](references/refactoring-and-audits.md) shows how the same instruction can call for different edits depending on who relies on it.
+- [Refactoring and audits](references/refactoring-and-audits.md) covers intent-preserving rewrites, hard-rule triage by irreversibility, model-drift pruning, and autonomous verification/review guardrails.
 - [Skill mechanics](references/skill-mechanics.md) covers packaging, invocation, routing, and splitting skills.
 
 ## Credits and inspiration
 
-Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) informed the guidance on context pointers, progressive disclosure, completion criteria, and pruning. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
+Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) informed the guidance on context pointers, progressive disclosure, completion criteria, and pruning. Anthropic's [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) informed the guidance on irreversibility-based hard-rule triage, model-drift pruning, and autonomous verification and review loops. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
 
 ## License
 

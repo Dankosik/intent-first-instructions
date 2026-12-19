@@ -10,7 +10,7 @@ description: >-
 
 Write for the model that will receive the instruction. Give it the human context that changes its decisions and the freedom to solve the problem. Keep the requested scope. Writing a prompt, auditing it and executing it are different tasks.
 
-- For audits and rewrites, use [Refactoring and audits](references/refactoring-and-audits.md).
+- For audits, rewrites, hard-rule triage, and model-upgrade pruning, use [Refactoring and audits](references/refactoring-and-audits.md).
 - For skill packaging, invocation and splitting, use [Skill mechanics](references/skill-mechanics.md).
 
 ## What does the person need?
@@ -33,11 +33,11 @@ Test your own additions too. Would the user reject an otherwise excellent answer
 
 Imagine an answer that follows the words but disappoints the user. Close the gap by naming the consequential difference. For instance, a backup can finish successfully while the data remains impossible to restore. If recovery is the goal, say what must be recoverable and leave the mechanism open.
 
-Use observable checks for concrete requirements and judgment grounded in the audience's needs for qualitative work. A proxy or an invented quota can reward the wrong result. When evidence might be missing, distinguish what can be concluded from what remains unknown.
+Use observable checks for concrete requirements and judgment grounded in the audience's needs for qualitative work. A proxy or an invented quota can reward the wrong result. When evidence might be missing, distinguish what can be concluded from what remains unknown. When an executor works autonomously, say what to do if a check looks wrong or a dependency is unreachable so it reports the block instead of working around it.
 
 ## How much context earns its place?
 
-Prefer precise shared terms and positive descriptions of the desired behavior. Keep explicit limits where crossing them matters. Cut generic advice when removing it leaves decisions unchanged.
+Prefer precise shared terms and positive descriptions of the desired behavior. State explicit limits in plain language alongside why they hold; emphatic all-caps often over-triggers outside the intended case. Cut generic advice and code-derivable summaries when removing them leaves decisions unchanged.
 
 In reusable documents, keep shared rules near their rationale. Give each rule one owner. Put branch-specific material behind a pointer that names when to consult it. Use the same distinctive terms in the pointer and the task. Balance what the agent must load with what the human must remember to invoke.
 

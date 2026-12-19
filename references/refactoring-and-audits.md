@@ -19,7 +19,28 @@ When the reason is unknown, avoid inventing it. Preserve an explicit requirement
 
 Separate engineering principles, code placement, operating permissions and project scope when they have different owners or apply to different tasks. Split files only when this improves retrieval or maintenance.
 
-Prefer mechanical enforcement for deterministic rules. Keep the current responsibility visible until equivalent enforcement exists and covers the relevant path. Moving a check into CI is a separate change when the request only covers prose.
+### Hard-rule triage and irreversibility
+
+Prefer mechanical enforcement for deterministic rules: prose is advisory and fades across compaction. Audit `never`, `always`, and `must` lines across root files, skills, and subagents, and sort each by whether a single mistake can be undone:
+
+- **Irreversible actions** (discarding uncommitted work, exposing secrets, merging, publishing, deploying, or mutating shared state) belong in harness deny rules, sandbox or environment isolation, or branch protection.
+- **Deterministic checks** (formatting, lint, type checks, invariant tests) belong in hooks, linters, or CI, with the check and test files protected from casual edits.
+- **Judgment calls** (architecture trade-offs, scope boundaries, review priorities) stay in prose beside their rationale so the model knows where the rule does not apply.
+
+Match enforcement scope to rule scope: keep a rule that applies to one skill or subagent out of a repo-wide deny list. Because local harness settings may not carry into cloud runs or other agents, keep one plain-language line in the root instruction file while keeping the hard stop in CI or branch protection. Keep the current responsibility visible until equivalent enforcement exists and covers the relevant path. Moving a check into CI is a separate change when the request only covers prose.
+
+### Model-drift pruning and incident rules
+
+Re-audit reusable instructions when upgrading models. Remove folder tours, step-by-step nudges, all-caps emphasis, and workarounds for past model mistakes once the current model reads the codebase or chooses steps reliably; stale guardrails over-trigger and pull capable models off course. Keep non-obvious invariants and judgment anchors that cannot be read from the code or checked by a linter.
+
+When turning past bugs into rules, promote recurring failures (seen more than once in reviews or reverts) into a test or lint rule first, and add one prose line only when automation cannot catch the issue.
+
+### Autonomous verification and review loops
+
+When instructions govern unattended or multi-round loops, close the failure modes a human in the loop would catch casually:
+
+- **Verification:** for concrete behavioral requirements, prefer end-to-end, property, or differential checks over easily satisfied unit mocks, pair automated checks with a real-run check (including a case that must fail) when runtime behavior matters, and cap automated retry loops so an unpassable check stops and reports instead of looping indefinitely.
+- **Review instructions:** define what counts as a real failure in this repo, require file-and-line evidence, skip generated and CI-checked files, and cap nits and review rounds so an autonomous fix loop cannot spin indefinitely. Load review rules from the protected default branch when the review gates merges.
 
 ## Reporting and evidence
 
