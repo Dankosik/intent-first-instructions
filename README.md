@@ -44,10 +44,10 @@ Sometimes people suggest someone else take a task and nobody agrees to it.
 
 ## What's inside
 
-- [SKILL.md](SKILL.md) covers intent, constraints, success criteria (`clarity` and `demand`), leading words, positive framing, environment caches, and context pointers.
-- [Audits and pruning](references/audits-and-pruning.md) covers intent-preserving rewrites, failure-mode diagnosis, no-op and model-drift pruning, post-run generalization, and single-variable replay.
-- [Repo guidance and loops](references/repo-and-loops.md) covers context-pressure placement, hard-rule triage by irreversibility, autonomous verification/review loops, and fresh-context subagent/sequence boundaries.
-- [Skill mechanics](references/skill-mechanics.md) covers packaging, invocation mode, inter-skill dependencies, hard vs soft setup pointers, routing, and trigger evals.
+- [SKILL.md](SKILL.md) covers intent, constraints, HITL patterns, completion criteria (`clarity`, `demand`, sequence boundaries), information hierarchy, context pointers, leading words, positive targets, and the pruning review pass.
+- [Audits and pruning](references/audits-and-pruning.md) covers intent-preserving rewrites, failure-mode diagnosis (including scattering and negation), behavior-first and model-drift pruning, and single-variable replay.
+- [Repo guidance and loops](references/repo-and-loops.md) covers context-pressure placement, domain vocabulary and ADRs, hard-rule triage by irreversibility, autonomous verification/review loops, primary vs secondary context boundaries, and live vs durable briefs.
+- [Skill mechanics](references/skill-mechanics.md) covers orchestrator vs discipline roles, frontmatter discovery and strict YAML checks, inter-skill dependencies, hard vs soft setup pointers, routing, and trigger evals.
 
 ## Credits and inspiration
 
