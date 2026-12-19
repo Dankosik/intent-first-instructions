@@ -44,13 +44,14 @@ Sometimes people suggest someone else take a task and nobody agrees to it.
 
 ## What's inside
 
-- [SKILL.md](SKILL.md) covers intent, constraints, success criteria, and the context the next model will have.
-- [Refactoring and audits](references/refactoring-and-audits.md) covers intent-preserving rewrites, hard-rule triage by irreversibility, model-drift pruning, and autonomous verification/review guardrails.
-- [Skill mechanics](references/skill-mechanics.md) covers packaging, invocation, routing, and splitting skills.
+- [SKILL.md](SKILL.md) covers intent, constraints, success criteria (`clarity` and `demand`), leading words, positive framing, environment caches, and context pointers.
+- [Audits and pruning](references/audits-and-pruning.md) covers intent-preserving rewrites, failure-mode diagnosis, no-op and model-drift pruning, post-run generalization, and single-variable replay.
+- [Repo guidance and loops](references/repo-and-loops.md) covers context-pressure placement, hard-rule triage by irreversibility, autonomous verification/review loops, and fresh-context subagent/sequence boundaries.
+- [Skill mechanics](references/skill-mechanics.md) covers packaging, invocation mode, inter-skill dependencies, hard vs soft setup pointers, routing, and trigger evals.
 
 ## Credits and inspiration
 
-Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) informed the guidance on context pointers, progressive disclosure, completion criteria, and pruning. Anthropic's [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) informed the guidance on irreversibility-based hard-rule triage, model-drift pruning, and autonomous verification and review loops. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
+Matt Pocock's [skills](https://github.com/mattpocock/skills) (especially [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)) informed the guidance on context pointers, progressive disclosure, completion criteria (`clarity` and `demand`), leading words, no-op pruning, context-pressure placement, and skill invocation conventions. Anthropic's [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) informed the guidance on irreversibility-based hard-rule triage, model-drift pruning, and autonomous verification and review loops. The guidance on organizing repository documentation also draws on Google's engineering practices, TigerBeetle's Tiger Style, Microsoft's Pragmatic Rust Guidelines, and matklad's work on architecture documentation.
 
 ## License
 
